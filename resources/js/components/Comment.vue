@@ -32,7 +32,16 @@
 
         computed: {
             commentString() {
-                return _.find(this.comment.fields, { attribute: 'comment' }).value;
+                const comment = _.find(this.comment.fields, { attribute: 'comment' }).value;
+
+                const escaped = comment
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+
+                return escaped.replace(/\n/g, '<br>');
             },
 
             commenter() {
