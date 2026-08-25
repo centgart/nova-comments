@@ -1,17 +1,23 @@
 <template>
     <div class="commenter__comment py-4 border-t border-40">
-        <div class="font-light text-80 text-sm">
-            <template v-if="hasCommenter">
-                <a class="link-default" :href="commenterUrl" v-text="commenter"></a>
+        <div class="font-light text-80 text-sm flex items-center justify-between">
+            <div>
+                <template v-if="hasCommenter">
+                    <a class="link-default" :href="commenterUrl" v-text="commenter"></a>
 
-                said
-            </template>
+                    said
+                </template>
 
-            <template v-else>
-                Written
-            </template>
+                <template v-else>
+                    Written
+                </template>
 
-            {{ date }}
+                {{ date }}
+            </div>
+
+            <a class="link-default text-xs font-bold flex-shrink-0" :href="commentUrl" target="_blank">
+                View
+            </a>
         </div>
 
         <div class="mt-2" v-html="commentString"></div>
@@ -52,6 +58,10 @@
                 let commenterId = _.find(this.comment.fields, { attribute: 'commenter' }).belongsToId;
 
                 return `${Nova.config("base")}/resources/users/${commenterId}`;
+            },
+
+            commentUrl() {
+                return `${Nova.config("base")}/resources/comments/${this.comment.id.value}`;
             },
 
             date() {
